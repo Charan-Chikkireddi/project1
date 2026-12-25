@@ -1,0 +1,47 @@
+import numpy as np
+import pandas as pd
+def linear_reg(x,w,b):
+    x=np.array(x)
+    y_hat=np.dot(x,w)+b
+    return y_hat
+    
+def cost_func(y,y_hat,w,b):
+    y=np.array(y)
+    y_hat=np.array(y_hat)
+    m=x.shape[0]
+    cost=(1/(2*m))*np.sum((y_hat-y)**2)
+    return cost
+    
+def gradient_descent(x, y, w, b, lrn_rate):
+    x= np.array(x)
+    y = np.array(y)
+    m = X.shape[0]
+    y_hat = linear_regression(x, w, b)
+    error = y_hat - y
+    dw = (1 / m) * np.dot(error, x)
+    db = (1 / m) * np.sum(error)
+    w = w - lrn_rate * dw
+    b = b - lrn_rate * db
+    return w, b
+
+def iterate_gd(x, y, w, b, lrn_rate, no_iter):
+    for i in range(no_iter):
+        w, b = gradient_descent(
+            x, y, w, b, lrn_rate
+        )
+    return w, b
+
+x = np.array([1, 2, 3, 4, 5])
+y = np.array([6, 7, 8, 9, 10])
+w = 0
+b = 0
+lrn_rate = 0.01
+no_iter = 1000
+w, b = iterate_gd(
+    x, y, w, b, lrn_rate, no_iter
+)
+print("Weight:", w)
+print("Bias:", b)
+y_hat = linear_reg(x, w, b)
+print("Predictions:", y_hat)
+print("Cost:", cost_func(X, y, w, b))
